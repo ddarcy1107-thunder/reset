@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="kiln">
+  <title>Reprogramming Your Subconscious Mind — Practice Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln palette & surface strata */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* 3. Shared semantic, focus, scale, spacing & motion tokens */
+      --positive: #4a5d46;
+      --warning: #735a35;
+      --focus: #4a5d46;
+
+      /* Focused Tool type scale */
+      --display-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, p { margin: 0; }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.38;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+      max-width: 62ch;
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+
+    .label-moss {
+      color: var(--secondary);
+    }
+
+    /* Masthead */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .masthead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      text-transform: uppercase;
+      line-height: 1.2;
+      user-select: none;
+    }
+
+    .status-banner {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+      min-height: 1.25rem;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-primary:active {
+      background-color: var(--on-surface);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn-secondary:active {
+      background-color: var(--surface-container);
+    }
+
+    .btn-danger-armed {
+      background-color: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .btn-danger-armed:hover {
+      background-color: var(--tertiary);
+    }
+
+    .btn-compact {
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Summary Strip */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.9fr);
+      gap: var(--space-md);
+    }
+
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      container-type: inline-size;
+    }
+
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.625rem, 1.3rem + 1vw, 2.25rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    /* 17-bead progress strip inside Tile 1 */
+    .principle-matrix {
+      display: grid;
+      grid-template-columns: repeat(17, minmax(0, 1fr));
+      gap: 3px;
+      margin-top: var(--space-xs);
+    }
+
+    .matrix-cell {
+      height: 10px;
+      background-color: var(--data-context);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .matrix-cell.is-done {
+      background-color: var(--data-1);
+    }
+
+    .matrix-cell.is-focal {
+      background-color: var(--data-2);
+    }
+
+    /* Pillar SVG bars */
+    .pillar-chart-wrap {
+      min-height: 88px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .pillar-row {
+      display: grid;
+      grid-template-columns: 78px minmax(0, 1fr) 36px;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .pillar-track {
+      height: 8px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .pillar-fill {
+      height: 100%;
+      background-color: var(--data-1);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .pillar-count {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Quiet Reflection Timer inside Tile 3 */
+    .timer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .duration-group {
+      display: flex;
+      gap: var(--space-xs);
+    }
+
+    .chip-btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 var(--space-sm);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .chip-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .chip-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .breath-cue {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Main Workspace Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+      border-top: var(--rule-linen);
+      padding-top: var(--space-xl);
+    }
+
+    .column-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .section-lede {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 60ch;
+    }
+
+    /* Filter Bar */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-btn {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .filter-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Tip Sheet List */
+    .tip-list {
+      display: flex;
+      flex-direction: column;
+      border-top: var(--rule-sumi);
+    }
+
+    .tip-row {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-sm);
+      border-bottom: var(--rule-linen);
+      align-items: start;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .tip-row:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .tip-row.is-checked {
+      background-color: var(--surface-container-low);
+    }
+
+    .tip-check-btn {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      color: var(--on-surface);
+    }
+
+    .check-box-frame {
+      width: 22px;
+      height: 22px;
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .tip-row.is-checked .check-box-frame {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    .tip-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .tip-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .tip-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tag-pillar {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 2px 6px;
+    }
+
+    .tip-text {
+      font-size: var(--body-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+
+    .tip-row.is-checked .tip-text {
+      color: var(--on-surface-variant);
+    }
+
+    .tip-note-display {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      border-left: 2px solid var(--outline-variant);
+      padding-left: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    .tip-note-editor {
+      margin-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .tip-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .btn-ghost-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: transparent;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .btn-ghost-label:hover {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    /* Studio Worksheets (Right Column) */
+    .studio-panel {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      container-type: inline-size;
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .studio-panel.is-highlighted {
+      box-shadow: 0 0 0 2px var(--tertiary);
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-sm);
+    }
+
+    .panel-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--on-surface);
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .input-control, .textarea-control {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.625rem 0.75rem;
+      line-height: 1.5;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .input-control:focus, .textarea-control:focus {
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+      background-color: var(--background);
+    }
+
+    .textarea-control {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    /* Alignment Meter (Tip 13) */
+    .alignment-scale {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .align-step {
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      padding: var(--space-xs);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .align-step:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .align-step.is-selected {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .align-step.is-conflict-selected {
+      background-color: var(--tertiary);
+      color: var(--on-error);
+      border-color: var(--tertiary);
+    }
+
+    .alignment-feedback {
+      font-size: 0.875rem;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border-left: 2px solid var(--secondary);
+      color: var(--on-surface);
+    }
+
+    .alignment-feedback.is-warning {
+      border-left-color: var(--tertiary);
+      color: var(--on-surface);
+    }
+
+    /* Affirmation Recitation Deck */
+    .affirmation-stage {
+      background-color: var(--background);
+      border: var(--rule-linen);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .affirmation-quote {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+
+    .affirmation-progress-track {
+      height: 4px;
+      background-color: var(--surface-container-high);
+      width: 100%;
+    }
+
+    .affirmation-progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--secondary);
+      transition: width var(--dur-short) linear;
+    }
+
+    /* Newspaper Clipping Preview (Tip 14) */
+    .clipping-sheet {
+      background-color: var(--background);
+      border: var(--rule-sumi);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .clipping-masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: 2px solid var(--outline);
+      padding-bottom: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--on-surface-variant);
+    }
+
+    .clipping-headline {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .clipping-body {
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+      white-space: pre-wrap;
+    }
+
+    .clipping-empty {
+      color: var(--on-surface-variant);
+    }
+
+    /* Gratitude List (Tip 16) */
+    .inline-add-row {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .inline-add-row .field-group {
+      flex: 1 1 auto;
+    }
+
+    .gratitude-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .gratitude-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--background);
+      border-left: 2px solid var(--secondary);
+      font-size: 0.9375rem;
+    }
+
+    .gratitude-empty {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm);
+      background-color: var(--background);
+      border: 1px dashed var(--outline-variant);
+    }
+
+    /* Mental Gate Checkboxes */
+    .gate-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .gate-toggle {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .gate-toggle.is-active {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    /* Footer */
+    .studio-footer {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Container queries */
+    @container (max-width: 340px) {
+      .inline-add-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .alignment-scale {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 1024px) {
+      .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .summary-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .masthead {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+      }
+      .tip-row {
+        grid-template-columns: 44px minmax(0, 1fr);
+      }
+      .tip-actions {
+        grid-column: 2;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Masthead -->
+    <header class="masthead">
+      <div>
+        <p class="label label-moss">Daily Mindset Workbook · 17 Principles</p>
+        <h1 class="display">Reprogramming Your Subconscious Mind</h1>
+        <p class="subhead-moss">An interactive studio built from the 17-point tip sheet — track daily habits, clear mental obstacles, align feelings with desires, and author your future success report.</p>
+        <div class="masthead-actions">
+          <button type="button" class="btn btn-primary" id="btn-export" onclick="exportWorkbook()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export Practice Log
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-reset" onclick="handleResetWorkspace(this)">Reset All Progress</button>
+          <span class="status-banner" id="save-status" role="status" aria-live="polite">Ready — progress saves automatically.</span>
+        </div>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">17 PRINCIPLES · SHEET</div>
+    </header>
+
+    <!-- Current State Summary Strip -->
+    <section aria-label="Practice progress overview" class="summary-grid">
+      <div class="washi-card">
+        <span class="label">Daily Tip Sheet Completion</span>
+        <div class="value" id="stat-completion">0 / 17</div>
+        <div class="principle-matrix" id="principle-matrix" aria-hidden="true"></div>
+        <p class="note" id="stat-guidance">Begin with Tip 01: believe in yourself, or complete a studio worksheet below.</p>
+      </div>
+
+      <div class="washi-card">
+        <span class="label">Practice Pillars</span>
+        <div class="pillar-chart-wrap" id="pillar-chart">
+          <!-- Populated dynamically -->
+        </div>
+        <p class="note" id="stat-pillar-note">Balanced practice spans belief, environment, planning, and emotional rehearsal.</p>
+      </div>
+
+      <div class="washi-card">
+        <span class="label">Quiet Reflection Timer · Tip 03</span>
+        <div class="value" id="timer-display">03:00</div>
+        <div class="timer-controls">
+          <div class="duration-group" role="group" aria-label="Reflection duration">
+            <button type="button" class="chip-btn" data-mins="1" onclick="setReflectionMinutes(1)">1m</button>
+            <button type="button" class="chip-btn is-active" data-mins="3" onclick="setReflectionMinutes(3)">3m</button>
+            <button type="button" class="chip-btn" data-mins="5" onclick="setReflectionMinutes(5)">5m</button>
+            <button type="button" class="chip-btn" data-mins="10" onclick="setReflectionMinutes(10)">10m</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-compact" id="btn-timer-toggle" onclick="toggleReflectionTimer()">Start</button>
+          <button type="button" class="btn btn-secondary btn-compact" onclick="resetReflectionTimer()">Reset</button>
+        </div>
+        <p class="breath-cue" id="breath-cue">Quiet self-reflection, prayer, or meditation</p>
+      </div>
+
+      <div class="washi-card">
+        <span class="label">Studio Worksheets</span>
+        <div class="value" id="stat-worksheets">0 / 4</div>
+        <p class="note" id="stat-gratitude">0 gratitude entries logged today.</p>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Workspace -->
+    <div class="workspace-grid">
+      <!-- Left Column: All 17 Tip Sheet Principles -->
+      <section aria-labelledby="heading-checklist" class="column-stack">
+        <div class="section-header">
+          <h2 class="section-heading" id="heading-checklist">The 17-Point Tip Sheet Checklist</h2>
+          <p class="section-lede">Check off each principle practiced today, filter by focus area, or attach a personal note to any item.</p>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="filter-pills" role="group" aria-label="Filter principles by pillar">
+            <button type="button" class="filter-btn is-active" data-filter="all" onclick="setFilter('all')">All (17)</button>
+            <button type="button" class="filter-btn" data-filter="foundation" onclick="setFilter('foundation')">Foundation</button>
+            <button type="button" class="filter-btn" data-filter="environment" onclick="setFilter('environment')">Environment</button>
+            <button type="button" class="filter-btn" data-filter="action" onclick="setFilter('action')">Clarity &amp; Plan</button>
+            <button type="button" class="filter-btn" data-filter="rehearsal" onclick="setFilter('rehearsal')">Rehearsal</button>
+          </div>
+          <button type="button" class="filter-btn" id="btn-remaining-toggle" onclick="toggleRemainingOnly()">Remaining Only</button>
+        </div>
+
+        <div class="tip-list" id="tip-list">
+          <!-- Rendered by JS from exact 17 source items -->
+        </div>
+      </section>
+
+      <!-- Right Column: Interactive Studio Worksheets -->
+      <section aria-labelledby="heading-studio" class="column-stack">
+        <div class="section-header">
+          <h2 class="section-heading" id="heading-studio">Guided Subconscious Worksheets</h2>
+          <p class="section-lede">Turn the sheet’s active prompts into concrete written commitments, present-tense affirmations, and a success report.</p>
+        </div>
+
+        <!-- Worksheet A: Specificity, Obstacles & Plan -->
+        <article class="studio-panel" id="panel-clarity">
+          <div class="panel-head">
+            <h3 class="panel-title">Specific Desire, Obstacles &amp; Plan</h3>
+            <span class="label label-moss">Tips 02 · 05 · 08 · 09 · 15</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="input-desire">What I Want in Very Specific Terms (Tip 05)</label>
+              <textarea id="input-desire" class="textarea-control" rows="2" placeholder="State the outcome concretely—what it looks like, feels like, and means." oninput="updateField('desire', this.value)"></textarea>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-obstacle">What Is Holding Me Back &amp; How to Overcome It (Tip 02)</label>
+              <textarea id="input-obstacle" class="textarea-control" rows="2" placeholder="Name the limiting belief or habit honestly, then write your counter-move." oninput="updateField('obstacle', this.value)"></textarea>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-plan">Realistic Plan &amp; Today’s Positive Step (Tips 08 &amp; 09)</label>
+              <textarea id="input-plan" class="textarea-control" rows="2" placeholder="Outline the realistic sequence and the single positive step you will take today." oninput="updateField('plan', this.value)"></textarea>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-advocate">How I Will Be an Advocate for Myself (Tip 15)</label>
+              <input type="text" id="input-advocate" class="input-control" placeholder="One boundary, request, or bold stand on your own behalf." oninput="updateField('advocate', this.value)">
+            </div>
+          </div>
+
+          <div>
+            <button type="button" class="btn btn-secondary" onclick="markTipsComplete([2, 5, 8, 9, 15], 'Clarity & plan tips marked practiced.')">Mark Tips 02, 05, 08, 09, 15 Practiced</button>
+          </div>
+        </article>
+
+        <!-- Worksheet B: Affirmation & Feeling Alignment -->
+        <article class="studio-panel" id="panel-alignment">
+          <div class="panel-head">
+            <h3 class="panel-title">Affirmation &amp; Feeling Alignment</h3>
+            <span class="label label-moss">Tips 10 · 12 · 13</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="input-affirmation">Present-Tense Affirmation (Tips 10 &amp; 12)</label>
+              <span class="field-hint">Phrase it as if you have already attracted what you want—ready to record or repeat aloud.</span>
+              <textarea id="input-affirmation" class="textarea-control" rows="2" placeholder="Example: I move calmly through each day with clarity, confidence, and abundant momentum." oninput="updateField('affirmation', this.value)"></textarea>
+            </div>
+
+            <div class="affirmation-stage">
+              <span class="label">Paced Recitation &amp; Recording Guide</span>
+              <p class="affirmation-quote" id="affirmation-preview">Enter your affirmation above to practice reading it aloud at a calm, unhurried pace.</p>
+              <div class="affirmation-progress-track">
+                <div class="affirmation-progress-fill" id="recite-progress"></div>
+              </div>
+              <div class="timer-controls">
+                <button type="button" class="btn btn-primary btn-compact" id="btn-recite" onclick="runAffirmationCue()">Run 10s Recitation Cue</button>
+                <span class="label" id="recite-status">Idle</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Feeling-to-Desire Alignment Check (Tip 13)</span>
+              <span class="field-hint">Avoid conflicting messages by matching your feelings with your desires.</span>
+              <div class="alignment-scale" role="group" aria-label="Feeling alignment level">
+                <button type="button" class="align-step" data-align="1" onclick="setAlignment(1)"><span>1</span><span>Conflict</span></button>
+                <button type="button" class="align-step" data-align="2" onclick="setAlignment(2)"><span>2</span><span>Doubt</span></button>
+                <button type="button" class="align-step" data-align="3" onclick="setAlignment(3)"><span>3</span><span>Neutral</span></button>
+                <button type="button" class="align-step" data-align="4" onclick="setAlignment(4)"><span>4</span><span>Warm</span></button>
+                <button type="button" class="align-step" data-align="5" onclick="setAlignment(5)"><span>5</span><span>Aligned</span></button>
+              </div>
+              <div class="alignment-feedback" id="alignment-feedback">Select how closely your current emotion matches your stated desire.</div>
+            </div>
+          </div>
+
+          <div>
+            <button type="button" class="btn btn-secondary" onclick="markTipsComplete([10, 12, 13], 'Rehearsal & alignment tips marked practiced.')">Mark Tips 10, 12, 13 Practiced</button>
+          </div>
+        </article>
+
+        <!-- Worksheet C: Future Success Newspaper Report -->
+        <article class="studio-panel" id="panel-newspaper">
+          <div class="panel-head">
+            <h3 class="panel-title">Success Newspaper Report</h3>
+            <span class="label label-moss">Tip 14</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-group">
+              <label class="field-label" for="input-paper-name">Publication Title</label>
+              <input type="text" id="input-paper-name" class="input-control" placeholder="e.g., The Morning Chronicle" oninput="updateField('paperName', this.value)">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-paper-date">Edition Date (Written as Already Happened)</label>
+              <input type="text" id="input-paper-date" class="input-control" placeholder="e.g., October 14, 2027" oninput="updateField('paperDate', this.value)">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-paper-headline">Front-Page Headline</label>
+              <input type="text" id="input-paper-headline" class="input-control" placeholder="Write the headline announcing your achieved success." oninput="updateField('paperHeadline', this.value)">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-paper-body">Report Story (Past Tense — As If Already Happened)</label>
+              <textarea id="input-paper-body" class="textarea-control" rows="3" placeholder="Describe the achievement, who celebrated alongside you, and how the plan unfolded." oninput="updateField('paperBody', this.value)"></textarea>
+            </div>
+          </div>
+
+          <!-- Live Formatted Clipping -->
+          <div class="clipping-sheet" aria-label="Formatted newspaper clipping preview">
+            <div class="clipping-masthead">
+              <span id="preview-paper-name">THE DAILY EDITION</span>
+              <span id="preview-paper-date">TARGET DATE</span>
+            </div>
+            <h4 class="clipping-headline" id="preview-paper-headline">Your Future Success Headline Appears Here</h4>
+            <p class="clipping-body clipping-empty" id="preview-paper-body">Write your report above as if your goal has already been achieved. The live newspaper clipping updates as you type.</p>
+          </div>
+
+          <div class="timer-controls">
+            <button type="button" class="btn btn-secondary" onclick="markTipsComplete([14], 'Tip 14 marked practiced.')">Mark Tip 14 Practiced</button>
+            <button type="button" class="btn btn-secondary" onclick="exportNewspaperClipping()">Download Clipping (.txt)</button>
+          </div>
+        </article>
+
+        <!-- Worksheet D: Gratitude & Mental Gate -->
+        <article class="studio-panel" id="panel-gratitude">
+          <div class="panel-head">
+            <h3 class="panel-title">Attitude of Gratitude &amp; Mental Gate</h3>
+            <span class="label label-moss">Tips 04 · 06 · 16 · 17</span>
+          </div>
+
+          <div class="inline-add-row">
+            <div class="field-group">
+              <label class="field-label" for="input-gratitude">Gratitude Entry (Tip 16)</label>
+              <input type="text" id="input-gratitude" class="input-control" placeholder="Record one thing you appreciate right now." onkeydown="handleGratitudeKey(event)">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="addGratitudeEntry()">Add Entry</button>
+          </div>
+
+          <ul class="gratitude-list" id="gratitude-list">
+            <!-- Populated dynamically -->
+          </ul>
+
+          <div class="field-group">
+            <span class="field-label">Daily Mental Gate &amp; Attitude Stance (Tips 04, 06, 17)</span>
+            <div class="gate-row">
+              <button type="button" class="gate-toggle" id="gate-inputs" onclick="toggleGate('guardedInputs', 4)">Guarded Inputs &amp; Speech (Tip 04)</button>
+              <button type="button" class="gate-toggle" id="gate-negativity" onclick="toggleGate('clearedNegativity', 6)">Removed Negativity (Tip 06)</button>
+              <button type="button" class="gate-toggle" id="gate-attitude" onclick="toggleGate('positiveAttitude', 17)">Chose Positive Attitude (Tip 17)</button>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+
+    <footer class="studio-footer">
+      <span>Source: “Reprogramming Your Subconscious Mind” Tip Sheet (17 principles).</span>
+      <span>Your entries and checklist progress persist locally in your workspace session.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const TIPS = [
+      { id: 1, pillar: `foundation`, pillarLabel: `Foundation`, text: `First and foremost, believe in yourself.`, targetPanel: null },
+      { id: 2, pillar: `foundation`, pillarLabel: `Foundation`, text: `Understand what is holding you back so you can overcome it.`, targetPanel: `panel-clarity` },
+      { id: 3, pillar: `foundation`, pillarLabel: `Foundation`, text: `Spend time in quiet self-reflection, prayer, or meditation at least once a day.`, targetPanel: `timer-display` },
+      { id: 4, pillar: `foundation`, pillarLabel: `Foundation`, text: `Guard everything that enters and leaves your mind.`, targetPanel: `panel-gratitude` },
+      { id: 5, pillar: `action`, pillarLabel: `Clarity & Plan`, text: `Know what you want in very specific terms.`, targetPanel: `panel-clarity` },
+      { id: 6, pillar: `environment`, pillarLabel: `Environment`, text: `Remove all sources of negativity from your life.`, targetPanel: `panel-gratitude` },
+      { id: 7, pillar: `environment`, pillarLabel: `Environment`, text: `Surround yourself with success-minded people.`, targetPanel: null },
+      { id: 8, pillar: `action`, pillarLabel: `Clarity & Plan`, text: `Create a realistic plan to attain your deepest desires.`, targetPanel: `panel-clarity` },
+      { id: 9, pillar: `action`, pillarLabel: `Clarity & Plan`, text: `Take positive steps each day toward what you want to attract.`, targetPanel: `panel-clarity` },
+      { id: 10, pillar: `rehearsal`, pillarLabel: `Rehearsal`, text: `Focus on the present – as if you’ve already attracted the things you want.`, targetPanel: `panel-alignment` },
+      { id: 11, pillar: `action`, pillarLabel: `Clarity & Plan`, text: `Create visual reminders of your goals.`, targetPanel: null },
+      { id: 12, pillar: `rehearsal`, pillarLabel: `Rehearsal`, text: `Make a recording of your favorite affirmations or buy a self-hypnosis CD.`, targetPanel: `panel-alignment` },
+      { id: 13, pillar: `rehearsal`, pillarLabel: `Rehearsal`, text: `Avoid conflicting messages by matching your feelings with your desires.`, targetPanel: `panel-alignment` },
+      { id: 14, pillar: `rehearsal`, pillarLabel: `Rehearsal`, text: `Write a newspaper report about your success as if it has already happened.`, targetPanel: `panel-newspaper` },
+      { id: 15, pillar: `environment`, pillarLabel: `Environment`, text: `Be an advocate for yourself.`, targetPanel: `panel-clarity` },
+      { id: 16, pillar: `environment`, pillarLabel: `Environment`, text: `Have an attitude of gratitude.`, targetPanel: `panel-gratitude` },
+      { id: 17, pillar: `environment`, pillarLabel: `Environment`, text: `Choose to carry a positive attitude at all times.`, targetPanel: `panel-gratitude` }
+    ];
+
+    const PILLARS = [
+      { id: `foundation`, label: `Foundation`, total: 4 },
+      { id: `environment`, label: `Environ.`, total: 5 },
+      { id: `action`, label: `Clarity`, total: 4 },
+      { id: `rehearsal`, label: `Rehearsal`, total: 4 }
+    ];
+
+    function createDefaultState() {
+      return {
+        checkedIds: [],
+        notes: {},
+        desire: ``,
+        obstacle: ``,
+        plan: ``,
+        advocate: ``,
+        affirmation: ``,
+        alignment: 0,
+        paperName: ``,
+        paperDate: ``,
+        paperHeadline: ``,
+        paperBody: ``,
+        gratitude: [],
+        gates: {
+          guardedInputs: false,
+          clearedNegativity: false,
+          positiveAttitude: false
+        },
+        reflectionMinutes: 3
+      };
+    }
+
+    let appState = createDefaultState();
+    let activeFilter = `all`;
+    let remainingOnly = false;
+    let openNoteId = null;
+
+    // Timer state (ephemeral UI state)
+    let timerSeconds = 180;
+    let timerInterval = null;
+    let timerRunning = false;
+    let reciteInterval = null;
+
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return `${String(m).padStart(2, `0`)}:${String(s).padStart(2, `0`)}`;
+    }
+
+    function setSaveStatus(msg) {
+      const el = document.getElementById(`save-status`);
+      if (el) el.textContent = msg;
+    }
+
+    async function persistState(statusMsg) {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          setSaveStatus(statusMsg || `Saved to workspace.`);
+        } catch (err) {
+          setSaveStatus(`Could not save state — retry your last edit.`);
+        }
+      } else {
+        setSaveStatus(statusMsg || `Updated in current view.`);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function renderSummary() {
+      const doneCount = appState.checkedIds.length;
+      const pct = Math.round((doneCount / TIPS.length) * 100);
+      const compEl = document.getElementById(`stat-completion`);
+      if (compEl) compEl.textContent = `${doneCount} / ${TIPS.length} (${pct}%)`;
+
+      const matrixEl = document.getElementById(`principle-matrix`);
+      if (matrixEl) {
+        matrixEl.innerHTML = TIPS.map((tip) => {
+          const isDone = appState.checkedIds.includes(tip.id);
+          const isFocal = !isDone && tip.id === 14 && (appState.paperHeadline.trim().length > 0 || appState.paperBody.trim().length > 0);
+          const cls = isDone ? `matrix-cell is-done` : (isFocal ? `matrix-cell is-focal` : `matrix-cell`);
+          return `<span class="${cls}" title="Tip ${tip.id}"></span>`;
+        }).join(``);
+      }
+
+      const guidanceEl = document.getElementById(`stat-guidance`);
+      if (guidanceEl) {
+        if (doneCount === 0) {
+          guidanceEl.textContent = `Begin with Tip 01: believe in yourself, or complete a studio worksheet below.`;
+        } else if (doneCount < TIPS.length) {
+          const nextTip = TIPS.find((t) => !appState.checkedIds.includes(t.id));
+          guidanceEl.textContent = nextTip ? `Next up — Tip ${String(nextTip.id).padStart(2, `0`)}: ${nextTip.text}` : ``;
+        } else {
+          guidanceEl.textContent = `All 17 principles practiced today. Carry this positive attitude forward.`;
+        }
+      }
+
+      const chartEl = document.getElementById(`pillar-chart`);
+      if (chartEl) {
+        chartEl.innerHTML = PILLARS.map((p) => {
+          const count = TIPS.filter((t) => t.pillar === p.id && appState.checkedIds.includes(t.id)).length;
+          const widthPct = Math.round((count / p.total) * 100);
+          return `
+            <div class="pillar-row">
+              <span>${p.label}</span>
+              <div class="pillar-track"><div class="pillar-fill" style="width: ${widthPct}%;"></div></div>
+              <span class="pillar-count">${count}/${p.total}</span>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      // Count filled worksheets
+      const ws1 = Boolean(appState.desire.trim() || appState.obstacle.trim() || appState.plan.trim() || appState.advocate.trim());
+      const ws2 = Boolean(appState.affirmation.trim() || appState.alignment > 0);
+      const ws3 = Boolean(appState.paperHeadline.trim() || appState.paperBody.trim());
+      const ws4 = Boolean(appState.gratitude.length > 0 || appState.gates.guardedInputs || appState.gates.clearedNegativity || appState.gates.positiveAttitude);
+      const wsCount = [ws1, ws2, ws3, ws4].filter(Boolean).length;
+
+      const wsEl = document.getElementById(`stat-worksheets`);
+      if (wsEl) wsEl.textContent = `${wsCount} / 4`;
+
+      const gratEl = document.getElementById(`stat-gratitude`);
+      if (gratEl) {
+        const gCount = appState.gratitude.length;
+        gratEl.textContent = `${gCount} gratitude ${gCount === 1 ? `entry` : `entries`} logged today.`;
+      }
+    }
+
+    function renderChecklist() {
+      const listEl = document.getElementById(`tip-list`);
+      if (!listEl) return;
+
+      const filtered = TIPS.filter((tip) => {
+        const matchPillar = activeFilter === `all` || tip.pillar === activeFilter;
+        const matchRem = !remainingOnly || !appState.checkedIds.includes(tip.id);
+        return matchPillar && matchRem;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="gratitude-empty">No remaining principles in this filter. Switch to “All (17)” or uncheck “Remaining Only” to review completed items.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((tip) => {
+        const isChecked = appState.checkedIds.includes(tip.id);
+        const noteText = appState.notes[tip.id] || ``;
+        const isEditing = openNoteId === tip.id;
+        const numLabel = String(tip.id).padStart(2, `0`);
+
+        const noteDisplayHtml = (!isEditing && noteText)
+          ? `<div class="tip-note-display">${escapeHtml(noteText)}</div>`
+          : ``;
+
+        const noteEditorHtml = isEditing ? `
+          <div class="tip-note-editor">
+            <label class="field-label" for="note-input-${tip.id}">Personal Note for Tip ${numLabel}</label>
+            <textarea id="note-input-${tip.id}" class="textarea-control" rows="2" placeholder="Write a reflection or action cue...">${escapeHtml(noteText)}</textarea>
+            <div class="timer-controls">
+              <button type="button" class="btn btn-primary btn-compact" onclick="saveTipNote(${tip.id})">Save Note</button>
+              <button type="button" class="btn btn-secondary btn-compact" onclick="cancelTipNote()">Cancel</button>
+            </div>
+          </div>
+        ` : ``;
+
+        const practiceBtnHtml = tip.targetPanel
+          ? `<button type="button" class="btn-ghost-label" onclick="jumpToTarget('${tip.targetPanel}')">Practice</button>`
+          : ``;
+
+        return `
+          <div class="tip-row ${isChecked ? `is-checked` : ``}">
+            <button type="button" class="tip-check-btn" role="checkbox" aria-checked="${isChecked}" aria-label="Mark Tip ${numLabel} practiced" onclick="toggleTip(${tip.id})">
+              <span class="check-box-frame">
+                ${isChecked ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>` : ``}
+              </span>
+            </button>
+            <div class="tip-body">
+              <div class="tip-meta">
+                <span class="tip-num">TIP ${numLabel}</span>
+                <span class="tag-pillar">${tip.pillarLabel}</span>
+              </div>
+              <p class="tip-text">${escapeHtml(tip.text)}</p>
+              ${noteDisplayHtml}
+              ${noteEditorHtml}
+            </div>
+            <div class="tip-actions">
+              <button type="button" class="btn-ghost-label" onclick="openTipNote(${tip.id})">${noteText ? `Edit Note` : `Add Note`}</button>
+              ${practiceBtnHtml}
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function renderWorksheets() {
+      const bindVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && el.value !== val) el.value = val;
+      };
+
+      bindVal(`input-desire`, appState.desire);
+      bindVal(`input-obstacle`, appState.obstacle);
+      bindVal(`input-plan`, appState.plan);
+      bindVal(`input-advocate`, appState.advocate);
+      bindVal(`input-affirmation`, appState.affirmation);
+      bindVal(`input-paper-name`, appState.paperName);
+      bindVal(`input-paper-date`, appState.paperDate);
+      bindVal(`input-paper-headline`, appState.paperHeadline);
+      bindVal(`input-paper-body`, appState.paperBody);
+
+      // Affirmation preview
+      const affPrev = document.getElementById(`affirmation-preview`);
+      if (affPrev) {
+        affPrev.textContent = appState.affirmation.trim()
+          ? `“${appState.affirmation.trim()}”`
+          : `Enter your affirmation above to practice reading it aloud at a calm, unhurried pace.`;
+      }
+
+      // Alignment steps & feedback
+      const alignBtns = document.querySelectorAll(`.align-step`);
+      alignBtns.forEach((btn) => {
+        const val = Number(btn.dataset.align);
+        btn.classList.remove(`is-selected`, `is-conflict-selected`);
+        if (val === appState.alignment) {
+          btn.classList.add(val <= 2 ? `is-conflict-selected` : `is-selected`);
+        }
+      });
+
+      const alignFeedback = document.getElementById(`alignment-feedback`);
+      if (alignFeedback) {
+        alignFeedback.classList.remove(`is-warning`);
+        if (appState.alignment === 0) {
+          alignFeedback.textContent = `Select how closely your current emotion matches your stated desire.`;
+        } else if (appState.alignment <= 2) {
+          alignFeedback.classList.add(`is-warning`);
+          alignFeedback.textContent = `Conflicting signal detected (Tip 13). Soften your affirmation into a believable present-tense step or log a gratitude entry first so feeling and desire align.`;
+        } else if (appState.alignment === 3) {
+          alignFeedback.textContent = `Neutral baseline. Spend 60 seconds in quiet reflection or recite your affirmation aloud to build emotional momentum.`;
+        } else {
+          alignFeedback.textContent = `Strong emotional congruence — your feelings match your desire without conflicting messages.`;
+        }
+      }
+
+      // Newspaper preview
+      const pName = document.getElementById(`preview-paper-name`);
+      const pDate = document.getElementById(`preview-paper-date`);
+      const pHead = document.getElementById(`preview-paper-headline`);
+      const pBody = document.getElementById(`preview-paper-body`);
+      if (pName) pName.textContent = appState.paperName.trim() ? appState.paperName.trim().toUpperCase() : `THE DAILY EDITION`;
+      if (pDate) pDate.textContent = appState.paperDate.trim() ? appState.paperDate.trim().toUpperCase() : `TARGET DATE`;
+      if (pHead) pHead.textContent = appState.paperHeadline.trim() || `Your Future Success Headline Appears Here`;
+      if (pBody) {
+        if (appState.paperBody.trim()) {
+          pBody.textContent = appState.paperBody.trim();
+          pBody.classList.remove(`clipping-empty`);
+        } else {
+          pBody.textContent = `Write your report above as if your goal has already been achieved. The live newspaper clipping updates as you type.`;
+          pBody.classList.add(`clipping-empty`);
+        }
+      }
+
+      // Gratitude list
+      const gList = document.getElementById(`gratitude-list`);
+      if (gList) {
+        if (appState.gratitude.length === 0) {
+          gList.innerHTML = `<li class="gratitude-empty">No gratitude entries yet today. Add your first appreciation note above to begin practicing Tip 16.</li>`;
+        } else {
+          gList.innerHTML = appState.gratitude.map((entry, idx) => `
+            <li class="gratitude-item">
+              <span>${escapeHtml(entry)}</span>
+              <button type="button" class="btn-ghost-label" aria-label="Remove gratitude entry" onclick="removeGratitudeEntry(${idx})">Remove</button>
+            </li>
+          `).join(``);
+        }
+      }
+
+      // Gate toggles
+      const setGateClass = (id, active) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.toggle(`is-active`, Boolean(active));
+        el.setAttribute(`aria-pressed`, Boolean(active) ? `true` : `false`);
+      };
+      setGateClass(`gate-inputs`, appState.gates.guardedInputs);
+      setGateClass(`gate-negativity`, appState.gates.clearedNegativity);
+      setGateClass(`gate-attitude`, appState.gates.positiveAttitude);
+
+      // Duration chip active state
+      document.querySelectorAll(`.chip-btn[data-mins]`).forEach((btn) => {
+        btn.classList.toggle(`is-active`, Number(btn.dataset.mins) === appState.reflectionMinutes);
+      });
+    }
+
+    function renderAll() {
+      renderSummary();
+      renderChecklist();
+      renderWorksheets();
+    }
+
+    // --- Interactive Handlers (all hoisted function declarations) ---
+
+    function toggleTip(id) {
+      const idx = appState.checkedIds.indexOf(id);
+      if (idx === -1) {
+        appState.checkedIds.push(id);
+      } else {
+        appState.checkedIds.splice(idx, 1);
+      }
+      renderSummary();
+      renderChecklist();
+      persistState(`Tip ${String(id).padStart(2, `0`)} updated.`);
+    }
+
+    function markTipsComplete(ids, msg) {
+      let changed = false;
+      ids.forEach((id) => {
+        if (!appState.checkedIds.includes(id)) {
+          appState.checkedIds.push(id);
+          changed = true;
+        }
+      });
+      renderSummary();
+      renderChecklist();
+      persistState(changed ? msg : `All selected tips were already marked practiced.`);
+    }
+
+    function setFilter(pillar) {
+      activeFilter = pillar;
+      document.querySelectorAll(`.filter-btn[data-filter]`).forEach((btn) => {
+        btn.classList.toggle(`is-active`, btn.dataset.filter === pillar);
+      });
+      renderChecklist();
+    }
+
+    function toggleRemainingOnly() {
+      remainingOnly = !remainingOnly;
+      const btn = document.getElementById(`btn-remaining-toggle`);
+      if (btn) btn.classList.toggle(`is-active`, remainingOnly);
+      renderChecklist();
+    }
+
+    function openTipNote(id) {
+      openNoteId = id;
+      renderChecklist();
+      const input = document.getElementById(`note-input-${id}`);
+      if (input) input.focus();
+    }
+
+    function cancelTipNote() {
+      openNoteId = null;
+      renderChecklist();
+    }
+
+    function saveTipNote(id) {
+      const input = document.getElementById(`note-input-${id}`);
+      if (!input) return;
+      const text = input.value.trim();
+      if (text) {
+        appState.notes[id] = text;
+      } else {
+        delete appState.notes[id];
+      }
+      openNoteId = null;
+      renderChecklist();
+      persistState(`Note for Tip ${String(id).padStart(2, `0`)} saved.`);
+    }
+
+    function jumpToTarget(elementId) {
+      const target = document.getElementById(elementId);
+      if (!target) return;
+      target.scrollIntoView({ behavior: `smooth`, block: `center` });
+      if (target.classList.contains(`studio-panel`)) {
+        target.classList.add(`is-highlighted`);
+        setTimeout(() => {
+          target.classList.remove(`is-highlighted`);
+        }, 1200);
+      }
+    }
+
+    function updateField(key, value) {
+      appState[key] = value;
+      renderSummary();
+      if (key === `affirmation`) {
+        const affPrev = document.getElementById(`affirmation-preview`);
+        if (affPrev) {
+          affPrev.textContent = value.trim()
+            ? `“${value.trim()}”`
+            : `Enter your affirmation above to practice reading it aloud at a calm, unhurried pace.`;
+        }
+      }
+      if (key.startsWith(`paper`)) {
+        renderWorksheets();
+      }
+      persistState(`Workbook saved.`);
+    }
+
+    function setAlignment(level) {
+      appState.alignment = level;
+      renderWorksheets();
+      renderSummary();
+      persistState(`Feeling alignment recorded.`);
+    }
+
+    function addGratitudeEntry() {
+      const input = document.getElementById(`input-gratitude`);
+      if (!input) return;
+      const val = input.value.trim();
+      if (!val) {
+        setSaveStatus(`Write a gratitude note before adding.`);
+        input.focus();
+        return;
+      }
+      appState.gratitude.unshift(val);
+      input.value = ``;
+      if (!appState.checkedIds.includes(16)) {
+        appState.checkedIds.push(16);
+      }
+      renderAll();
+      persistState(`Gratitude entry added and Tip 16 checked.`);
+    }
+
+    function handleGratitudeKey(event) {
+      if (event.key === `Enter`) {
+        event.preventDefault();
+        addGratitudeEntry();
+      }
+    }
+
+    function removeGratitudeEntry(index) {
+      appState.gratitude.splice(index, 1);
+      renderAll();
+      persistState(`Gratitude entry removed.`);
+    }
+
+    function toggleGate(gateKey, tipId) {
+      appState.gates[gateKey] = !appState.gates[gateKey];
+      if (appState.gates[gateKey] && !appState.checkedIds.includes(tipId)) {
+        appState.checkedIds.push(tipId);
+      }
+      renderAll();
+      persistState(`Mental gate stance updated.`);
+    }
+
+    // Quiet Reflection Timer (Tip 03)
+    function setReflectionMinutes(mins) {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+      }
+      appState.reflectionMinutes = mins;
+      timerSeconds = mins * 60;
+      const disp = document.getElementById(`timer-display`);
+      const btn = document.getElementById(`btn-timer-toggle`);
+      const cue = document.getElementById(`breath-cue`);
+      if (disp) disp.textContent = formatTime(timerSeconds);
+      if (btn) btn.textContent = `Start`;
+      if (cue) cue.textContent = `Quiet self-reflection, prayer, or meditation`;
+      renderWorksheets();
+      persistState(`Reflection timer set to ${mins} minutes.`);
+    }
+
+    function toggleReflectionTimer() {
+      const btn = document.getElementById(`btn-timer-toggle`);
+      const disp = document.getElementById(`timer-display`);
+      const cue = document.getElementById(`breath-cue`);
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        if (btn) btn.textContent = `Resume`;
+        if (cue) cue.textContent = `Session paused`;
+        return;
+      }
+      if (timerSeconds <= 0) {
+        timerSeconds = appState.reflectionMinutes * 60;
+      }
+      timerRunning = true;
+      if (btn) btn.textContent = `Pause`;
+      timerInterval = setInterval(() => {
+        timerSeconds -= 1;
+        if (disp) disp.textContent = formatTime(Math.max(0, timerSeconds));
+        const phase = timerSeconds % 12;
+        if (cue) {
+          if (phase >= 8) cue.textContent = `Breathe in slowly…`;
+          else if (phase >= 4) cue.textContent = `Rest in quiet stillness…`;
+          else cue.textContent = `Exhale and release tension…`;
+        }
+        if (timerSeconds <= 0) {
+          clearInterval(timerInterval);
+          timerRunning = false;
+          if (btn) btn.textContent = `Start`;
+          if (cue) cue.textContent = `Reflection complete — Tip 03 marked practiced.`;
+          if (!appState.checkedIds.includes(3)) {
+            appState.checkedIds.push(3);
+            renderSummary();
+            renderChecklist();
+            persistState(`Quiet reflection complete — Tip 03 checked.`);
+          }
+        }
+      }, 1000);
+    }
+
+    function resetReflectionTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerRunning = false;
+      timerSeconds = appState.reflectionMinutes * 60;
+      const disp = document.getElementById(`timer-display`);
+      const btn = document.getElementById(`btn-timer-toggle`);
+      const cue = document.getElementById(`breath-cue`);
+      if (disp) disp.textContent = formatTime(timerSeconds);
+      if (btn) btn.textContent = `Start`;
+      if (cue) cue.textContent = `Quiet self-reflection, prayer, or meditation`;
+    }
+
+    function runAffirmationCue() {
+      if (reciteInterval) {
+        clearInterval(reciteInterval);
+        reciteInterval = null;
+      }
+      const bar = document.getElementById(`recite-progress`);
+      const status = document.getElementById(`recite-status`);
+      const btn = document.getElementById(`btn-recite`);
+      let elapsed = 0;
+      const totalTicks = 100;
+      if (bar) bar.style.width = `0%`;
+      if (status) status.textContent = `Speak slowly with feeling (10s)`;
+      if (btn) btn.disabled = true;
+
+      reciteInterval = setInterval(() => {
+        elapsed += 1;
+        if (bar) bar.style.width = `${elapsed}%`;
+        if (elapsed >= totalTicks) {
+          clearInterval(reciteInterval);
+          reciteInterval = null;
+          if (status) status.textContent = `Recitation complete`;
+          if (btn) btn.disabled = false;
+          if (!appState.checkedIds.includes(12)) {
+            appState.checkedIds.push(12);
+            renderSummary();
+            renderChecklist();
+            persistState(`Affirmation recitation complete — Tip 12 checked.`);
+          }
+        }
+      }, 100);
+    }
+
+    function buildExportText() {
+      const lines = [
+        `REPROGRAMMING YOUR SUBCONSCIOUS MIND — PRACTICE LOG`,
+        `Completed: ${appState.checkedIds.length} / ${TIPS.length}`,
+        ``,
+        `--- 17-POINT TIP SHEET ---`
+      ];
+      TIPS.forEach((tip) => {
+        const mark = appState.checkedIds.includes(tip.id) ? `[x]` : `[ ]`;
+        lines.push(`${mark} ${String(tip.id).padStart(2, `0`)}. ${tip.text}`);
+        if (appState.notes[tip.id]) {
+          lines.push(`    Note: ${appState.notes[tip.id]}`);
+        }
+      });
+      lines.push(
+        ``,
+        `--- CLARITY & ACTION PLAN ---`,
+        `Specific Desire (Tip 05): ${appState.desire || `(empty)`}`,
+        `Obstacle & Counter-Move (Tip 02): ${appState.obstacle || `(empty)`}`,
+        `Realistic Plan & Daily Step (Tips 08 & 09): ${appState.plan || `(empty)`}`,
+        `Self-Advocacy (Tip 15): ${appState.advocate || `(empty)`}`,
+        ``,
+        `--- AFFIRMATION & ALIGNMENT ---`,
+        `Affirmation (Tips 10 & 12): ${appState.affirmation || `(empty)`}`,
+        `Feeling Alignment (Tip 13): ${appState.alignment ? `${appState.alignment} / 5` : `Not rated`}`,
+        ``,
+        `--- SUCCESS NEWSPAPER REPORT (Tip 14) ---`,
+        `Publication: ${appState.paperName || `(empty)`}`,
+        `Date: ${appState.paperDate || `(empty)`}`,
+        `Headline: ${appState.paperHeadline || `(empty)`}`,
+        `Story: ${appState.paperBody || `(empty)`}`,
+        ``,
+        `--- GRATITUDE LOG (Tip 16) ---`
+      );
+      if (appState.gratitude.length === 0) {
+        lines.push(`(no entries yet)`);
+      } else {
+        appState.gratitude.forEach((g, idx) => lines.push(`${idx + 1}. ${g}`));
+      }
+      return lines.join(`\n`);
+    }
+
+    function exportWorkbook() {
+      const content = buildExportText();
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `subconscious-mind-practice-log.txt`
+        });
+        setSaveStatus(`Exported practice log.`);
+      }
+    }
+
+    function exportNewspaperClipping() {
+      const title = appState.paperName.trim() || `THE DAILY EDITION`;
+      const date = appState.paperDate.trim() || `TARGET DATE`;
+      const headline = appState.paperHeadline.trim() || `(No headline entered)`;
+      const body = appState.paperBody.trim() || `(No story entered)`;
+      const content = `${title.toUpperCase()} — ${date.toUpperCase()}\n${`=`.repeat(48)}\n${headline}\n\n${body}\n`;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `success-newspaper-report.txt`
+        });
+        setSaveStatus(`Exported newspaper clipping.`);
+      }
+    }
+
+    function handleResetWorkspace(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click Again to Confirm Reset`;
+        btn.classList.remove(`btn-secondary`);
+        btn.classList.add(`btn-danger-armed`);
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reset All Progress`;
+            btn.classList.remove(`btn-danger-armed`);
+            btn.classList.add(`btn-secondary`);
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reset All Progress`;
+      btn.classList.remove(`btn-danger-armed`);
+      btn.classList.add(`btn-secondary`);
+
+      appState = createDefaultState();
+      openNoteId = null;
+      resetReflectionTimer();
+      renderAll();
+      persistState(`All progress and workbook fields cleared.`);
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(createDefaultState(), saved);
+            if (!appState.gates || typeof appState.gates !== `object`) {
+              appState.gates = createDefaultState().gates;
+            }
+            if (!Array.isArray(appState.checkedIds)) appState.checkedIds = [];
+            if (!Array.isArray(appState.gratitude)) appState.gratitude = [];
+            if (!appState.notes || typeof appState.notes !== `object`) appState.notes = {};
+          }
+        } catch (err) {
+          setSaveStatus(`Started fresh session.`);
+        }
+      }
+
+      timerSeconds = (appState.reflectionMinutes || 3) * 60;
+      const disp = document.getElementById(`timer-display`);
+      if (disp) disp.textContent = formatTime(timerSeconds);
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
